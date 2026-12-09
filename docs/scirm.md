@@ -51,7 +51,7 @@ These are starting values, kept in `dictionary.json` so a site can tune them wit
 
 ## The failure cases (`scirm/cases.py`)
 
-`cases.py` writes five X12 files, a translator error log, an access model and an audit log that reproduce common real-world failures with made-up data. Each case maps to an entry in `register/issues.csv`.
+`cases.py` writes seven X12 files, a translator error log, an access model and an audit log that reproduce common real-world failures with made-up data. C1-C10 map to entries in `register/issues.csv`; C11 tests the stale-order check.
 
 | Case | Pattern | What SCIRM produces |
 | --- | --- | --- |
@@ -65,6 +65,7 @@ These are starting values, kept in `dictionary.json` so a site can tune them wit
 | C8 | A user who can change remit-to details and approve payments | P2 separation-of-duties alert |
 | C9 | A privileged account unused for 155 days | P3 dormant-account alert |
 | C10 | An analyst tries to release a security hold; later an audit entry is edited | P2 denied-release alert; P1 tampered-log alert |
+| C11 | A PO to a supplier is received (997) but never acknowledged or shipped | P2 stale-order alert after 5 business days, plus the missing-855 lag finding |
 
 ## Results so far
 

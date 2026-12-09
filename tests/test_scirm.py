@@ -215,7 +215,7 @@ class EndToEndTests(unittest.TestCase):
                   "prevalidation:delivery_date_inside_lead_time", "x12:AK5:R", "x12:AK4:1",
                   "x12:AK4:7", "x12:AK5:E", "x12:AK4:8", "translator:900", "translator:777",
                   "iam:sod_conflict", "iam:dormant_privileged", "iam:unauthorized_release",
-                  "iam:audit_log_tampered"):
+                  "iam:audit_log_tampered", "lag:stale_order"):
             self.assertIn(k, keys)
 
     def test_cases_flag_source_defect_and_register_unknown_code(self):

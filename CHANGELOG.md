@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Tests run on GitHub Actions for Python 3.10 to 3.12.
+- Failure case C11: a PO received by the supplier but never acknowledged or shipped.
+
 ## 0.4 (December 2026)
 
 - Role import (`scirm/roles_import.py`): reads Dynamics 365 role exports and Entra ID user exports and builds the access model through `role_map.json`.

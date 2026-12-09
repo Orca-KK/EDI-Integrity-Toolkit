@@ -1,5 +1,7 @@
 # EDI Integrity Toolkit
 
+[![tests](https://github.com/Orca-KK/EDI-Integrity-Toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/Orca-KK/EDI-Integrity-Toolkit/actions/workflows/tests.yml)
+
 Checks X12 supply-chain EDI for fraud, errors and delays before they reach the ERP or trigger a payment. Built for small and mid-sized manufacturers and distributors without a security team.
 
 Version 0.4 · Python 3.10+ · standard library only · MIT
@@ -42,7 +44,7 @@ python scirm/roles_import.py --d365 scirm/examples/d365_user_roles.csv \
 
 Add `--d365-roles`, `--entra-users` and `--role-map` to `scirm/run.py` to include it in the full run. Keep your real role map in `scirm/role_map.json` (git-ignored).
 
-Failure cases C1-C10:
+Failure cases C1-C11:
 
 ```bash
 python scirm/cases.py --master sample/master_data.json --out cases

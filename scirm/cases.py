@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write synthetic files that reproduce failure cases C1-C10 (see docs/scirm.md).
+"""Write synthetic files that reproduce failure cases C1-C11 (see docs/scirm.md).
 
 Usage: python scirm/cases.py --master sample/master_data.json --out cases
 """
@@ -100,6 +100,12 @@ def write(master_path: Path, out: Path) -> None:
             gen.seg("AK1", "PO", 813), gen.seg("AK2", "850", "0813"),
             gen.seg("AK3", "DTM", 3, "", 8), gen.seg("AK4", 2, 373, 8, "20261340"),
             gen.seg("AK5", "E"), gen.seg("AK9", "E", 1, 1, 1)]),
+        # C11: our PO to a supplier was received (997) but never acknowledged or shipped
+        "C11_850_stale_order.edi": interchange(buyer, s2, datetime(2026, 6, 26, 10, 0), 9111, "850",
+                                               customer_po("C1011", datetime(2026, 6, 26), "92", "DCWEST01", None)),
+        "C11_997_for_stale_order.edi": interchange(s2, buyer, datetime(2026, 6, 26, 10, 40), 9302, "997", [
+            gen.seg("AK1", "PO", 9111), gen.seg("AK2", "850", "9111"),
+            gen.seg("AK5", "A"), gen.seg("AK9", "A", 1, 1, 1)]),
     }
     for name, text in files.items():
         (edi / name).write_text(text, encoding="ascii")
