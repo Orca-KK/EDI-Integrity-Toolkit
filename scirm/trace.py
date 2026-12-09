@@ -1,8 +1,9 @@
-"""Acknowledgment lag per partner (document to 997, 850 to 855) as median and 95th percentile."""
+"""Acknowledgment lag per partner (document to 997, 850 to 855) as median and 95th percentile,
+plus stale purchase orders that have had no acknowledgment or ship notice for too many business days."""
 from __future__ import annotations
 
 import statistics
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 from findings import Doc, Finding, doc_number, el, gs_ctrl, trace_id
 
@@ -71,3 +72,38 @@ def measure(docs: list[Doc], sla: dict | None = None, as_of: datetime | None = N
                      "median_hours": round(statistics.median(v), 2) if v else None,
                      "p95_hours": round(p95(v), 2) if v else None})
     return rows, findings
+
+
+def business_days_between(start: date, end: date) -> int:
+    """Weekdays after start, up to and including end. Friday to Monday is 1."""
+    if end <= start:
+        return 0
+    full_weeks, extra = divmod((end - start).days, 7)
+    days = full_weeks * 5
+    for i in range(1, extra + 1):
+        if (start + timedelta(days=i)).weekday() < 5:
+            days += 1
+    return days
+
+
+def stale_orders(docs: list[Doc], business_days: int = 5, as_of: datetime | None = None) -> list[Finding]:
+    """Purchase orders (850) with no 855 and no 856 after `business_days` business days."""
+    timed = [d for d in docs if d.ts]
+    if not timed:
+        return []
+    as_of = as_of or max(d.ts for d in timed)
+    answered = {el(d.first("BAK"), 3) for d in timed if d.st == "855"}
+    for d in timed:
+        if d.st == "856":
+            answered |= {el(s, 1) for s in d.all("PRF")}
+    out = []
+    for d in timed:
+        if d.st != "850":
+            continue
+        po = doc_number(d)
+        waited = business_days_between(d.ts.date(), as_of.date())
+        if po not in answered and waited > business_days:
+            out.append(Finding("lag:stale_order", d.file, d.receiver, po,
+                               f"PO {po} sent {d.ts:%Y-%m-%d} has no acknowledgment (855) or ship notice (856) "
+                               f"after {waited} business days (limit {business_days})", d.ts, trace_id(d)))
+    return out

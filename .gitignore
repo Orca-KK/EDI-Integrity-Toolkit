@@ -12,3 +12,6 @@ cases/
 results_cases/
 # Site-specific error codes describe a real system: keep them local
 scirm/local_codes.json
+# Real role exports and role maps describe a real company: keep them local
+scirm/role_map.json
+*.export.csv

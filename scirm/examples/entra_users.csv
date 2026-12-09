@@ -1,0 +1,8 @@
+userPrincipalName,displayName,accountEnabled,lastSignInDateTime,groups
+ap.clerk1@example-distributor.test,AP Clerk One,True,2026-11-30T14:02:11Z,
+vendor.admin1@example-distributor.test,Vendor Admin One,True,2026-11-30T09:15:40Z,
+edi.analyst1@example-distributor.test,EDI Analyst One,True,2026-12-01T07:44:02Z,EDI-Hold-Release
+sec.lead1@example-distributor.test,Security Lead One,True,2026-11-24T16:20:00Z,
+old.admin@example-distributor.test,Old Admin,True,2026-06-02T10:00:00Z,
+leaver.one@example-distributor.test,Leaver One,False,2026-10-03T12:00:00Z,
+temp.one@example-distributor.test,Temp One,True,2026-11-28T06:30:00Z,

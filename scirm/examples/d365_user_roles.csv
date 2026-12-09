@@ -1,0 +1,10 @@
+User ID,Role name,Email
+apclerk1,Accounts payable clerk,ap.clerk1@example-distributor.test
+vadmin1,Vendor account manager,vendor.admin1@example-distributor.test
+vadmin1,Accounts payable clerk,vendor.admin1@example-distributor.test
+edian1,EDI analyst (custom),edi.analyst1@example-distributor.test
+seclead1,Security administrator,sec.lead1@example-distributor.test
+oldadmin,Vendor account manager,old.admin@example-distributor.test
+leaver1,Accounts payable manager,leaver.one@example-distributor.test
+temp1,Warehouse temp (custom),temp.one@example-distributor.test
+ghost1,Purchasing agent,ghost.one@example-distributor.test

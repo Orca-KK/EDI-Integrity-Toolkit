@@ -16,6 +16,7 @@ import ack997
 import notify
 import prevalidate
 import register
+import roles_import
 import trace
 from decode import Dictionary
 from findings import Finding, detector_findings, edi_detect, load_docs
@@ -104,10 +105,15 @@ def main() -> None:
     ap.add_argument("--local-codes", help="optional site code overlay (see local_codes.example.json)")
     ap.add_argument("--register", help="issue register CSV; unknown codes are appended to it")
     ap.add_argument("--access", help="optional access model (JSON) for the separation-of-duties review")
+    ap.add_argument("--d365-roles", help="optional Dynamics 365 user role export (CSV); needs --entra-users and --role-map")
+    ap.add_argument("--entra-users", help="optional Entra ID user export (CSV)")
+    ap.add_argument("--role-map", help="role_map.json mapping product roles to duties")
     ap.add_argument("--audit-log", help="optional audit log (JSON lines) to verify and check for denied releases")
     ap.add_argument("--labels", help="optional labels.csv to score the detector")
     ap.add_argument("--sla-997-hours", type=float, default=24)
     ap.add_argument("--sla-855-hours", type=float, default=48)
+    ap.add_argument("--stale-days", type=int, default=5,
+                    help="business days a PO may wait for an 855 or 856 before it is flagged (default 5)")
     a = ap.parse_args()
 
     out = Path(a.out)
@@ -130,9 +136,15 @@ def main() -> None:
         findings += tf
 
     # Access review and audit log
+    as_of = max(d.ts for d in docs if d.ts).date()
     if a.access:
-        as_of = max(d.ts for d in docs if d.ts).date()
         findings += access.review(json.loads(Path(a.access).read_text()), as_of)
+    if a.d365_roles or a.entra_users:
+        if not (a.d365_roles and a.entra_users and a.role_map):
+            raise SystemExit("--d365-roles, --entra-users and --role-map must be given together")
+        model, import_findings = roles_import.import_access(Path(a.d365_roles), Path(a.entra_users), Path(a.role_map))
+        (out / "access_imported.json").write_text(json.dumps(model, indent=2))
+        findings += import_findings + access.review(model, as_of)
     if a.audit_log:
         findings += access.log_findings(Path(a.audit_log))
 
@@ -140,6 +152,7 @@ def main() -> None:
     lag_rows, lag_findings = trace.measure(docs, {"997": timedelta(hours=a.sla_997_hours),
                                                   "855": timedelta(hours=a.sla_855_hours)})
     findings += lag_findings
+    findings += trace.stale_orders(docs, a.stale_days)
 
     # Decode and notify
     alerts = notify.build_alerts(findings, dictionary)

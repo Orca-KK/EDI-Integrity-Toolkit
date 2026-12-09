@@ -41,10 +41,10 @@ Both tools were run from the command line on each of the 16 datasets, the way a 
 
 | Tool | Time for 37,712 files | Files per second |
 | --- | ---: | ---: |
-| Detector | 2.20 s | about 17,100 |
-| x12-doctor | 5.18 s | about 7,300 |
+| Detector | 5.04 s | about 7,500 |
+| x12-doctor | 8.90 s | about 4,200 |
 
-The detector was about 2.4 times faster. Absolute times depend on the machine; the gap between the tools is the useful figure. x12-doctor spends part of its time on detailed format diagnosis, which the detector does not do. Results are in [`benchmarks/comparison/speed.json`](../benchmarks/comparison/speed.json).
+The detector was about 1.8 times faster (median of five runs over 37,712 files). Absolute times depend on the machine; the gap between the tools is the useful figure. x12-doctor spends part of its time on detailed format diagnosis, which the detector does not do. Results are in [`benchmarks/comparison/speed.json`](../benchmarks/comparison/speed.json).
 
 ```bash
 python benchmarks/speed_x12doctor.py --seeds 101-116 --anomaly-rate 0.04 --rounds 5

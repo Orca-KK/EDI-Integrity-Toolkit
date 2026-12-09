@@ -197,6 +197,34 @@
       "fix": ["Preserve the file as evidence", "Restore from backup and compare", "Treat releases and changes after the break as unverified"],
       "owner": "IT security", "category": "security", "tier": "P1", "retry": false, "security": true,
       "impact": "Who did what can no longer be proven"
+    },
+    "lag:stale_order": {
+      "meaning": "A purchase order has had no acknowledgment (855) or ship notice (856) for too many business days",
+      "causes": ["Supplier did not receive or process the order", "Order stuck in the supplier's or our translator", "Order rejected without a 997 or 855"],
+      "fix": ["Confirm the 850 was delivered and acknowledged (997)", "Contact the supplier with the PO number", "Check the translator and ERP import queue for a held copy"],
+      "owner": "Purchasing", "category": "lag", "tier": "P2", "retry": false, "security": false,
+      "impact": "Goods may not ship on time, and nobody is told until a customer complains"
+    },
+    "iam:disabled_with_roles": {
+      "meaning": "A disabled account still holds ERP roles",
+      "causes": ["Leaver process removed sign-in but not ERP roles", "Account disabled temporarily and roles left in place"],
+      "fix": ["Remove the ERP roles from the account", "Add ERP role removal to the leaver checklist"],
+      "owner": "IT security", "category": "access", "tier": "P2", "retry": false, "security": true,
+      "impact": "If the account is re-enabled or its sessions are reused, it regains payment or vendor powers"
+    },
+    "iam:no_identity_record": {
+      "meaning": "An ERP user has roles but no matching identity account",
+      "causes": ["Local ERP account not linked to Entra ID", "Name or email mismatch between the two exports", "Former employee whose identity account was deleted"],
+      "fix": ["Match the ERP user to its Entra ID account, or", "Remove the ERP roles if no one owns the account"],
+      "owner": "IT security", "category": "access", "tier": "P3", "retry": false, "security": true,
+      "impact": "Access that no identity process controls, so it is never reviewed or removed"
+    },
+    "iam:unmapped_role": {
+      "meaning": "A role or group is not mapped to any duty, so the review cannot check it",
+      "causes": ["New or custom role", "Role renamed in the ERP or Entra ID"],
+      "fix": ["Add the role to role_map.json with the duties it grants", "Rerun the review"],
+      "owner": "IT security", "category": "access", "tier": "P3", "retry": false, "security": true,
+      "impact": "Conflicting duties hidden in this role would go unnoticed"
     }
   }
 }

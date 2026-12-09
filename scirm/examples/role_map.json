@@ -1,0 +1,25 @@
+{
+  "_about": "Maps product role and group names to the duties the access review checks. All names here are examples; replace them with your own. Keep your real map out of git.",
+  "roles": {
+    "Accounts payable clerk": ["ap_clerk"],
+    "Accounts payable manager": ["ap_clerk"],
+    "Vendor account manager": ["vendor_admin"],
+    "EDI analyst (custom)": ["edi_analyst"],
+    "EDI-Hold-Release": ["edi_analyst"],
+    "Security administrator": ["security_lead"],
+    "Purchasing agent": ["buyer"]
+  },
+  "permissions": {
+    "ap_clerk": ["enter_invoice", "approve_payment"],
+    "vendor_admin": ["create_vendor", "change_remit_to"],
+    "edi_analyst": ["manage_xref", "edit_edi_order", "release_hold"],
+    "security_lead": ["release_hold", "release_security_hold"],
+    "buyer": ["create_po"]
+  },
+  "sod_rules": [
+    ["change_remit_to", "approve_payment", "could redirect a supplier payment and approve it"],
+    ["create_vendor", "approve_payment", "could create a fake supplier and pay it"]
+  ],
+  "privileged": ["create_vendor", "change_remit_to", "approve_payment", "release_security_hold"],
+  "dormant_days": 90
+}
