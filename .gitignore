@@ -15,3 +15,5 @@ scirm/local_codes.json
 # Real role exports and role maps describe a real company: keep them local
 scirm/role_map.json
 *.export.csv
+# Output of the roles_import.py demo
+access.json
